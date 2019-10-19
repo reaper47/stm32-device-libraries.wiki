@@ -11,5 +11,5 @@ Welcome to the STM32 device libraries wiki!
   * [Time](https://github.com/reaper47/stm32-device-libraries/wiki/Extensions#time)
 
 * [Utilities](https://github.com/reaper47/stm32-device-libraries/wiki/Utilities)
-  *[Weather](https://github.com/reaper47/stm32-device-libraries/wiki/Utilities#weather)
+  * [Weather](https://github.com/reaper47/stm32-device-libraries/wiki/Utilities#weather)
 
