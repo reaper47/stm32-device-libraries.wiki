@@ -29,7 +29,7 @@ station #3, etc.
 
 The remaining fields are self-explanatory. The heat index is calculated using the [Heat Index Equation](https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml).
 
-## Functions
+## User Functions
 
 ### SampleDHT DHT_sample()
 
@@ -40,10 +40,21 @@ Take a sample.
 
 ### void DHT_ToPost(char *buffer, SampleDHT sample, char *endpoint, char *host)
 
-Sends the message to clients connected to the desired URL.
+Prepares an HTTP POST header containing the DHT's data.
 
 *Parameters*
   * `buffer`: the buffer to store the HTTP POST header
   * `sample`: the sample returned from DHT_sample()
   * `endpoint`: the post endpoint
   * `host`: the host's address, i.e. "192.168.0.170:8090"
+
+### void DHT_ToJson_Partial(char *buffer, SampleDHT sample)
+
+Prepares partial JSON from the data of a DHT sample. 
+
+Partial JSON means that the string returned do not contain the enclosed braces
+For example, "temperature:1,humidity:2" is partial JSON while "{temperature:1,humidity:2}" is full JSON.
+
+*Parameters*
+  * `buffer`: the buffer to store the partial JSON
+  * `sample`: the sample returned from DHT_sample()
