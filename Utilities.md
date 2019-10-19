@@ -2,7 +2,7 @@
 
 A collection of functions used to manipulate weather data.
 
-### Functions
+### User Functions
 
 #### float calculate_heat_index_fahrenheit(float T, float RH)
 
