@@ -1,4 +1,4 @@
-Welcome to the STM32 Dvice Libraries wiki!
+Welcome to the STM32 device libraries wiki!
 
 # Table of Contents
 
