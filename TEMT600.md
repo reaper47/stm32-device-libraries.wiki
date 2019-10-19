@@ -26,8 +26,6 @@ The `sensor_value`, `percentage_brightness`, and `lux` represent the raw sensor 
 
 ## Configurations
 
-### DMA
-
 ### ADC
 
 The following configurations in `MX_ADC1_Init` are set when the sensor is used in DMA mode with a timer.
@@ -44,49 +42,77 @@ hadc1.Init.DMAContinuousRequests = ENABLE;
 sConfig.SamplingTime = ADC_SAMPLETIME_601CYCLES_5;
 ```
 
-### Timer
-
-The following configurations in `MX_TIM2_Init` are set when the sensor is used in DMA mode with a timer.
+The following configurations in `HAL_ADC_MspInit` are set when the sensor is used in DMA mode with a timer.
 
 ```c
-
+hdma_adc1.Instance = DMA1_Channel1;
+hdma_adc1.Init.Direction = DMA_PERIPH_TO_MEMORY;
+hdma_adc1.Init.PeriphInc = DMA_PINC_DISABLE;
+hdma_adc1.Init.MemInc = DMA_MINC_ENABLE;
+hdma_adc1.Init.PeriphDataAlignment = DMA_PDATAALIGN_HALFWORD;
+hdma_adc1.Init.MemDataAlignment = DMA_MDATAALIGN_HALFWORD;
+hdma_adc1.Init.Mode = DMA_CIRCULAR;
+hdma_adc1.Init.Priority = DMA_PRIORITY_LOW;
 ```
-
-
-
-### GPIO
-
-
-
 ## User Functions
 
 ### void TEMT600_Init(TEMT600_HandleTypeDef *htemt, ADC_HandleTypeDef *hadc)
 
+Initializes the TEMT600 handle with default values.
 
+*Parameters*
+  * `htemt`: the TEMT600 handle
+  * `hadc`: the ADC handle used with the sensor
 
 ### void TEMT600_Start(TEMT600_HandleTypeDef *htemt)
 
+Starts the ADC sampling.
 
+*Parameters*
+  * `htemt`: the TEMT600 handle
 
 ### void TEMT600_Stop(TEMT600_HandleTypeDef *htemt)
 
+Stops the ADC sampling.
 
+*Parameters*
+  * `htemt`: the TEMT600 handle
 
 ### void TEMT600_Sample(TEMT600_HandleTypeDef *htemt)
 
+Sample the ADC once, calculate the brightness percentage and lux, and store the results in the TEMT600 handle.
 
+It is to be used with the TEMT600_Start() and TEMT600_Stop() functions. 
+
+*Parameters*
+  * `htemt`: the TEMT600 handle
 
 ### void TEMT600_Sample_DMA(TEMT600_HandleTypeDef *htemt)
 
+Sample the TEMT600 using DMA. The function starts and stops the DMA. 
 
+Results are stored in the TEMT600 handle.
+
+*Parameters*
+  * `htemt`: the TEMT600 handle
 
 ### void TEMT600_Init_DMATimer(TEMT600_HandleTypeDef *htemt, ADC_HandleTypeDef *hadc, TIM_HandleTypeDef *htim)
 
+Initializes the TEMT600 for use with DMA and a timer. The timer and DMA are started/
 
+*Parameters*
+  * `htemt`: the TEMT600 handle
+  * `hadc`: the ADC handle
+  * `htim`: the timer handle used to trigger the DMA sampling at x intervals
 
 ### void TEMT600_Sample_DMATimer(TEMT600_HandleTypeDef *htemt)
 
+Calculates the brightness percentage and lux, and stores the results in the TEMT600 handle.
 
+It is used only with DMA on a timer. The DMA samples the sensor and stores the values in the `buffer` field of the handle. When this function is called, it performs the calculations from the values stored in the buffer.
+
+*Parameters*
+  * `htemt`: the TEMT600 handle
 
 ### void TEMT600_ToJson_Partial(char *buffer, TEMT600_HandleTypeDef *htemt)
 
