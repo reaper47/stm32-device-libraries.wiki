@@ -11,7 +11,6 @@ typedef struct {
 	ADC_HandleTypeDef *hadc;
 	uint8_t is_conversion_completed;
 	uint16_t buffer[TEMT600_N_SAMPLES];
-	uint16_t sensor_value;
 	float percentage_brightness;
 	uint16_t lux;
 } TEMT600_HandleTypeDef;
@@ -22,7 +21,7 @@ The `is_conversion_completed` field is 1 when the DMA completed a conversion cyc
 
 The `buffer` field is used to store the sensor's readings on DMA conversions. The `TEMT600_N_SAMPLES` is a define found in the header file. Its default is 8.
 
-The `sensor_value`, `percentage_brightness`, and `lux` represent the raw sensor value, the brightness as a percentage deduced by dividing the raw sensor value by the ADC's maximum (4095), and the illuminance and luminous emittance, respectively. 
+The `percentage_brightness` and `lux` represent the brightness as a percentage deduced by dividing the raw sensor value by the ADC's maximum (4095), and the illuminance and luminous emittance, respectively. 
 
 ## Configurations
 
@@ -116,3 +115,10 @@ It is used only with DMA on a timer. The DMA samples the sensor and stores the v
 
 ### void TEMT600_ToJson_Partial(char *buffer, TEMT600_HandleTypeDef *htemt)
 
+Prepares partial JSON for the TEMT600.
+
+Partial JSON means that the string returned do not contain the enclosed braces For example, "lux:1,bright:2" is partial JSON while "{lux:1,bright:2}" is full JSON.
+
+*Parameters*
+  * `buffer`: the JSON's buffer
+  * `htemt`: the TEMT600 handle
