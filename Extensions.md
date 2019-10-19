@@ -2,7 +2,7 @@ Code that extends the HAL library.
 
 ## GPIO
 
-### Functions
+### User Functions
 
 #### void GPIO_SetOutput(GPIO_TypeDef *port, uint16_t pin)
 
@@ -24,7 +24,7 @@ Set the GPIO pin to input.
 
 The use of this module is to measure time precisely. The code comes from Carmine Noviello's [Mastering STM32](https://leanpub.com/mastering-stm32) book.
 
-### Functions
+### User Functions
 
 #### void DWT_Init();
 
