@@ -5,6 +5,7 @@ Welcome to the STM32 device libraries wiki!
 * Drivers
   * [BME280 Environmental Sensor](https://github.com/reaper47/stm32-device-libraries/wiki/BME280)
   * [DHT Thermometers](https://github.com/reaper47/stm32-device-libraries/wiki/DHT)
+  * [DS18B20 Thermometer](https://github.com/reaper47/stm32-device-libraries/wiki/DS18B20)
   * [ESP8266 WiFi Microchip](https://github.com/reaper47/stm32-device-libraries/wiki/ESP8266)
   * [FC-37 Rain Sensor](https://github.com/reaper47/stm32-device-libraries/wiki/FC37)
 
