@@ -60,3 +60,13 @@ For example, "temperature:1,humidity:2" is partial JSON while "{temperature:1,hu
 
 *Parameters*
   * `buffer`: the buffer to store the partial JSON
+
+### float DHT_GetTemperature(bool in_celsius)
+
+Get the latest temperature sampled from the DHT_t structure.
+
+*Parameters*
+  * `in_celsius`: Should the returned value be in Celsius or Fahrenheit?
+
+*Returns*
+  * `float`: The temperature.
