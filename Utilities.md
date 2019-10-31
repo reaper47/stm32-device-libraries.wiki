@@ -2,6 +2,21 @@
 
 A collection of functions used to manipulate weather data.
 
+### Structures
+
+#### Temperature_t
+
+This structure is used to store temperature measurements.
+
+```c
+typedef struct {
+	float fahrenheit;
+	float celsius;
+} Temperature_t;
+```
+
+Its fields are self-explanatory.
+
 ### User Functions
 
 #### float calculate_heat_index_fahrenheit(float T, float RH)
