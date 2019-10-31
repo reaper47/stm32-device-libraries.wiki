@@ -20,7 +20,7 @@ typedef struct {
 	float temperature_fahrenheit;
 	float heat_index_celsius;
 	float heat_index_fahrenheit;
-} SampleDHT;
+} DHT_t;
 ```
 
 The `station_id` field represents the station where the sensor is. 
@@ -31,30 +31,32 @@ The remaining fields are self-explanatory. The heat index is calculated using th
 
 ## User Functions
 
-### SampleDHT DHT_sample()
+### void DHT_Init(uint8_t station_id)
 
-Take a sample.
+Initializes the DHT structure.
 
-*Returns*
-  * The results in a SampleDHT structure
+*Parameters*
+  * `station_id`: The station ID where the DHT is at
 
-### void DHT_ToPost(char *buffer, SampleDHT sample, char *endpoint, char *host)
+### void DHT_sample()
+
+Take a sample. The results are stored in the DHT_t structure.
+
+### void DHT_ToPost(char *buffer, char *endpoint, char *host)
 
 Prepares an HTTP POST header containing the DHT's data.
 
 *Parameters*
   * `buffer`: the buffer to store the HTTP POST header
-  * `sample`: the sample returned from DHT_sample()
   * `endpoint`: the post endpoint
   * `host`: the host's address, i.e. "192.168.0.170:8090"
 
-### void DHT_ToJson_Partial(char *buffer, SampleDHT sample)
+### void DHT_ToJson_Partial(char *buffer)
 
-Prepares partial JSON from the data of a DHT sample. 
+Prepares partial JSON from the data of the latest DHT sample. 
 
 Partial JSON means that the string returned do not contain the enclosed braces
 For example, "temperature:1,humidity:2" is partial JSON while "{temperature:1,humidity:2}" is full JSON.
 
 *Parameters*
   * `buffer`: the buffer to store the partial JSON
-  * `sample`: the sample returned from DHT_sample()
